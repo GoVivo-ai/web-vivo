@@ -260,7 +260,7 @@ section.banner > .container { min-height: 600px; display: flex; flex-direction: 
 
 /* ── Footer ── */
 .footer { background: var(--vivo-navy-900); color: rgba(255,255,255,0.7); padding: var(--space-12) 0 var(--space-7); }
-.footer-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: var(--space-6); padding-bottom: var(--space-8); border-bottom: 1px solid rgba(255,255,255,0.12); }
+.footer-top { display: grid; grid-template-columns: 1.4fr repeat(var(--footer-cols, 3), 1fr); gap: var(--space-6); padding-bottom: var(--space-8); border-bottom: 1px solid rgba(255,255,255,0.12); }
 .footer .logo img { height: 24px; margin-bottom: 18px; width: auto; }
 .footer .blurb { font-size: var(--fs-sm); max-width: 280px; color: rgba(255,255,255,0.6); }
 .footer .col h5 { font-family: var(--font-body); font-size: var(--fs-xs); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: rgba(255,255,255,0.5); font-weight: var(--fw-bold); margin-bottom: 16px; }
@@ -586,9 +586,10 @@ textarea.input { resize: vertical; min-height: 120px; }
 /* ── Real photos drop the dashed placeholder frame ── */
 .ph:has(> img) { border: 0; background: none; }
 .ph:has(> img) > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.footer-contact { font-family: ui-monospace, monospace; }
-.footer-contact a { color: rgba(255,255,255,0.75); text-decoration: none; }
-.footer-contact a:hover { color: var(--vivo-green); }
+/* One line, one typeface: copyright + legal on the left, contact on the right. */
+.footer-bottom-left, .footer-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
+.footer-bottom a, .footer-bottom button { color: rgba(255,255,255,0.6); background: none; border: 0; padding: 0; font: inherit; cursor: pointer; text-decoration: none; }
+.footer-bottom a:hover, .footer-bottom button:hover { color: var(--vivo-green); }
 
 
 /* ── Never ship an empty photo slot: outside the admin editor, a slot with no
@@ -611,6 +612,23 @@ textarea.input { resize: vertical; min-height: 120px; }
 .legal-hero { padding: var(--space-12) 0 var(--space-8); }
 .legal-hero h1 { font-size: var(--fs-h1); margin-top: 18px; }
 .legal-section { padding: var(--space-8) 0 var(--space-12); }
+.legal-hero-lead { margin-top: 18px; max-width: 620px; color: rgba(255,255,255,0.75); }
+.legal-hero-lead a { color: var(--vivo-green); }
+.legal-group + .legal-group { margin-top: var(--space-10); }
+.legal-group h2 { font-size: var(--fs-h3); margin-bottom: var(--space-4); }
+.legal-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--vivo-border); }
+.legal-list li { border-bottom: 1px solid var(--vivo-border); }
+.legal-list a { display: grid; grid-template-columns: 1fr auto; gap: 4px 24px; padding: var(--space-5) 0; color: inherit; text-decoration: none; }
+.legal-list-title { font-weight: var(--fw-bold); color: var(--text-primary); transition: color var(--dur-fast) var(--ease-out); }
+.legal-list a:hover .legal-list-title { color: var(--vivo-green-700); }
+.legal-list-summary { grid-column: 1; color: var(--text-body); font-size: var(--fs-sm); }
+.legal-list-date { grid-column: 2; grid-row: 1; color: var(--text-muted); font-size: var(--fs-xs); white-space: nowrap; }
+.legal-choices { color: var(--text-body); }
+@media (max-width: 700px) {
+  .legal-list a { grid-template-columns: 1fr; }
+  .legal-list-date { grid-column: 1; grid-row: auto; }
+}
+.legal-choices button { background: none; border: 0; padding: 0; font: inherit; color: var(--vivo-green-700); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .legal-doc { color: var(--text-body); font-size: var(--fs-body); line-height: 1.7; }
 .legal-doc > p:first-child { color: var(--text-muted); font-size: var(--fs-sm); }
 .legal-doc h1 { font-size: var(--fs-h2); margin: var(--space-10) 0 var(--space-4); padding-top: var(--space-6); border-top: 1px solid var(--vivo-border); }
@@ -627,9 +645,6 @@ textarea.input { resize: vertical; min-height: 120px; }
 .legal-doc th { color: var(--text-primary); font-weight: var(--fw-bold); background: var(--vivo-gray-050); }
 .legal-doc em { color: var(--vivo-dgray); }
 
-.footer-legal { display: flex; flex-wrap: wrap; gap: 6px 18px; padding-top: var(--space-5); font-size: var(--fs-xs); }
-.footer-legal a, .footer-legal button { color: rgba(255,255,255,0.6); background: none; border: 0; padding: 0; font: inherit; cursor: pointer; text-decoration: none; }
-.footer-legal a:hover, .footer-legal button:hover { color: var(--vivo-green); }
 
 /* Consent checkboxes and notices (legal v1, doc 04) */
 .consent-check { display: flex; align-items: flex-start; gap: 10px; }

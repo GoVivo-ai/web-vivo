@@ -26,5 +26,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "yearly",
     priority: 0.3,
   }));
-  return [...cmsPages, ...legalPages];
+  const legalCenter: MetadataRoute.Sitemap = [{ url: `${SITE_URL}/legal`, changeFrequency: "yearly", priority: 0.3 }];
+  return [...cmsPages, ...legalCenter, ...legalPages];
 }

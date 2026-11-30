@@ -28,6 +28,38 @@ export function isPublished(slug: LegalSlug): boolean {
   return !HELD.has(slug);
 }
 
+/** How the Legal Center groups the documents, with one line on what each covers. */
+export const LEGAL_CENTER: ReadonlyArray<{
+  heading: string;
+  docs: ReadonlyArray<{ slug: LegalSlug; summary: string }>;
+}> = [
+  {
+    heading: "Privacy",
+    docs: [
+      { slug: "privacy-policy", summary: "What personal data we collect, why, how long we keep it and how to exercise your rights." },
+      { slug: "cookie-policy", summary: "The cookies and similar tools on govivo.ai, and how to accept, reject or change them." },
+      { slug: "candidate-privacy-notice", summary: "How we handle the information you send when you apply for a role with us." },
+      { slug: "subprocessors", summary: "The third-party providers that process data on our behalf, and where." },
+    ],
+  },
+  {
+    heading: "Terms",
+    docs: [
+      { slug: "terms", summary: "The rules for using this website." },
+      { slug: "platform-terms", summary: "The terms that govern client use of the Vivo platform." },
+      { slug: "sms-terms", summary: "How our text messages work, what they cost and how to opt out." },
+    ],
+  },
+];
+
+/** The "Last updated" line at the top of a document, e.g. "November 2026". */
+export async function legalLastUpdated(slug: LegalSlug): Promise<string | null> {
+  const file = path.join(process.cwd(), "content", "legal", `${slug}.md`);
+  const head = (await readFile(file, "utf8")).split("\n").slice(0, 8).join("\n");
+  const m = head.match(/Last updated:\s*([^·\n]+)/);
+  return m ? m[1].trim() : null;
+}
+
 export async function loadLegalDoc(slug: LegalSlug): Promise<{ title: string; html: string }> {
   const file = path.join(process.cwd(), "content", "legal", `${slug}.md`);
   const md = await readFile(file, "utf8");
