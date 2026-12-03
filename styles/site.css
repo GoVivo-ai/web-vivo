@@ -657,3 +657,64 @@ textarea.input { resize: vertical; min-height: 120px; }
    (`.on-dark .field label` would otherwise paint them white on white). */
 .on-dark .panel .field label { color: var(--vivo-navy); }
 .on-dark .panel .consent-check label, .on-dark .panel .consent-notice { color: var(--vivo-mid); opacity: 1; }
+
+/* ── Cookie consent (own banner until CookieYes) ──
+   Reject and Accept share one style on purpose: rejecting must be as easy and
+   as visible as accepting (Cookie Policy §2). */
+.cookie-card {
+  position: fixed; left: var(--space-5); bottom: var(--space-5); z-index: 70;
+  width: min(420px, calc(100vw - 2 * var(--space-5)));
+  max-height: calc(100vh - 2 * var(--space-5)); overflow-y: auto;
+  background: var(--vivo-white); color: var(--vivo-ink);
+  border: 1px solid var(--vivo-border); border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg); padding: var(--space-5);
+}
+.cookie-card:focus { outline: none; }
+.cookie-card:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.cookie-title { font-size: var(--fs-h4); font-weight: var(--fw-extrabold); margin-bottom: 8px; }
+.cookie-text { font-size: var(--fs-sm); line-height: var(--lh-relaxed); color: var(--vivo-dgray); }
+.cookie-text a { font-weight: var(--fw-bold); text-decoration: underline; text-underline-offset: 2px; }
+.cookie-cats { list-style: none; margin-top: var(--space-4); border-top: 1px solid var(--vivo-border); }
+.cookie-cats li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: 12px 0; border-bottom: 1px solid var(--vivo-border); }
+.cookie-cats li > :first-child { display: flex; flex-direction: column; gap: 2px; cursor: pointer; }
+.cookie-cats li > div:first-child { cursor: default; }
+.cookie-cats strong { font-size: var(--fs-sm); color: var(--vivo-navy); }
+.cookie-cats span { font-size: var(--fs-xs); color: var(--vivo-mid); line-height: 1.5; }
+.cookie-cats code { font-size: 0.95em; }
+.cookie-always { flex-shrink: 0; font-weight: var(--fw-bold); color: var(--vivo-green-700) !important; }
+.cookie-switch {
+  appearance: none; flex-shrink: 0; position: relative; cursor: pointer;
+  width: 42px; height: 24px; border-radius: var(--radius-pill);
+  background: var(--vivo-slate); transition: background var(--dur-fast) var(--ease-out);
+}
+.cookie-switch::after {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%;
+  background: #fff; box-shadow: var(--shadow-xs); transition: transform var(--dur-base) var(--ease-out);
+}
+.cookie-switch:checked { background: var(--vivo-green-700); }
+.cookie-switch:checked::after { transform: translateX(18px); }
+.cookie-switch:disabled { opacity: 0.45; cursor: not-allowed; }
+.cookie-switch:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.cookie-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: var(--space-4); }
+.cookie-btn {
+  font-family: var(--font-body); font-weight: var(--fw-bold); font-size: var(--fs-sm); cursor: pointer;
+  padding: 12px 16px; border-radius: var(--radius-pill); border: 1px solid var(--vivo-navy);
+  background: var(--vivo-navy); color: #fff;
+  transition: background var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+.cookie-btn:hover { background: var(--vivo-navy-700); }
+.cookie-btn:active { transform: scale(0.98); }
+.cookie-btn:focus-visible, .cookie-link:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.cookie-link {
+  grid-column: 1 / -1; justify-self: center; background: none; border: 0; cursor: pointer; padding: 6px 10px;
+  font-family: var(--font-body); font-size: var(--fs-sm); font-weight: var(--fw-bold); color: var(--vivo-navy);
+  text-decoration: underline; text-underline-offset: 3px; border-radius: var(--radius-sm);
+}
+.cookie-link:hover { color: var(--vivo-green-700); }
+@media (prefers-reduced-motion: no-preference) {
+  .cookie-card { animation: cookie-in var(--dur-slow) var(--ease-out) both; }
+  @keyframes cookie-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+}
+@media (max-width: 520px) {
+  .cookie-card { left: var(--space-3); right: var(--space-3); bottom: var(--space-3); width: auto; padding: var(--space-4); }
+}

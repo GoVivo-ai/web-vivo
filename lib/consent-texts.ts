@@ -24,7 +24,8 @@ export const RESUME_TYPES: Record<string, string> = {
 /**
  * The cookie banner's marketing choice at the moment of submitting, sent with
  * every form (doc 05 §6). CookieYes calls the marketing category
- * "advertisement". Without a banner answer it is false.
+ * "advertisement"; our interim banner (lib/cookie-consent.ts) exposes the
+ * same getCkyConsent(). Without a banner answer it is false.
  */
 export function marketingCookieConsent(): boolean {
   try {

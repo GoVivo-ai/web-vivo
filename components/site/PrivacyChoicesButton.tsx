@@ -2,8 +2,9 @@
 
 /**
  * "Cookie Settings" and "Your Privacy Choices" both reopen the consent
- * manager's preferences panel. Until the CMP (CookieYes) is installed there is
- * no panel to open, so the button falls back to the Cookie Policy.
+ * manager's preferences panel: today our own <CookieConsent />, later
+ * CookieYes (same window.revisitCkyConsent API). If neither has loaded, the
+ * button falls back to the Cookie Policy.
  */
 export function PrivacyChoicesButton({ label }: { label: string }) {
   function open() {

@@ -1,5 +1,6 @@
 import { Header } from "./Header";
 import { Footer } from "./Footer";
+import { CookieConsent } from "./CookieConsent";
 import { ScrollFx } from "../ScrollFx";
 import { RevealObserver } from "../RevealObserver";
 import { GsapFx } from "../fx/GsapFx";
@@ -22,6 +23,7 @@ export function SiteChrome({
       <Header settings={settings} activeGroup={activeGroup} />
       <main>{children}</main>
       <Footer settings={settings} />
+      <CookieConsent />
     </>
   );
 }
