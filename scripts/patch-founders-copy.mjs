@@ -25,7 +25,6 @@ const DRY = process.argv.includes("--dry");
 
 const HEAD = { eyebrow: "Founders", title: "The team behind your team." };
 const PEOPLE = {
-  "Daniel Hernández": { role: "CEO", punch: "He's sat in your chair.", text: "Ran home services and NEMT operations inside US businesses. Based in Utah. He knows how the business works before we build the team around it." },
   "Juan Pablo Rivas": { role: "COO", punch: "Delivery is never left to chance.", text: "Builds the structure behind every POD. Hiring, training, standards, and the reporting that keeps a team performing long after month one." },
   "Felipe Jiménez": { role: "CGO", punch: "Growth is part of the operation.", text: "Builds the demand side. Positioning, campaigns, and the sales process that turn a stable operation into new revenue." },
   "Víctor Sandoval": { role: "CTO", punch: "You stop guessing what's working.", text: "Builds the technology layer under every team. Dashboards, integrations, and tracking, so the results are visible while the work happens." },
