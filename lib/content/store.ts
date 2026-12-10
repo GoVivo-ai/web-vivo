@@ -84,13 +84,31 @@ function withoutIntegrations(doc: SiteContent): SiteContent {
   return { ...doc, settings };
 }
 
+// People removed from the public site. Their entries may still exist in the
+// stored content (admin only); they must never reach a public page, not even
+// in the serialized props.
+const HIDDEN_PEOPLE = /daniel\s+hern[aá]ndez/i;
+
+function withoutHiddenPeople(page: PageDoc): PageDoc {
+  const blocks = (page.blocks ?? []).map((b) => {
+    const props = b.props as { people?: Array<{ name?: string; image?: string }> } | undefined;
+    if (b.type !== "founders" || !Array.isArray(props?.people)) return b;
+    const people = props.people.filter(
+      (m) => !HIDDEN_PEOPLE.test(String(m?.name ?? "")) && !/daniel-hernandez/i.test(String(m?.image ?? "")),
+    );
+    return { ...b, props: { ...props, people } } as typeof b;
+  });
+  return { ...page, blocks };
+}
+
 export async function getSiteContent(): Promise<SiteContent> {
   if (!hasSupabase) return SEED;
   try {
     const sb = supabaseAdmin();
     const { data, error } = await sb.from("site_content").select("doc").eq("id", SINGLETON_ID).maybeSingle();
     if (error || !data?.doc) return SEED;
-    return withoutIntegrations(withSeedMedia(withNewSeedPages(data.doc as SiteContent)));
+    const doc = withoutIntegrations(withSeedMedia(withNewSeedPages(data.doc as SiteContent)));
+    return { ...doc, pages: doc.pages.map(withoutHiddenPeople) };
   } catch {
     return SEED;
   }
