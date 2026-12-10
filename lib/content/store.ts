@@ -47,7 +47,15 @@ function withSeedMedia(doc: SiteContent): SiteContent {
         const a = props[list], b = sprops[list];
         if (!Array.isArray(a) || !Array.isArray(b)) continue;
         a.forEach((item, i) => {
-          if (item && typeof item === "object" && b[i] && typeof b[i] === "object") fillMissing(item as Record<string, unknown>, b[i] as Record<string, unknown>);
+          if (!item || typeof item !== "object") return;
+          // Items that carry a name (people) are matched to the seed by name, so
+          // removing or reordering someone never hands another person's photo/copy.
+          const name = (item as Record<string, unknown>).name;
+          const byName = typeof name === "string" && name.trim()
+            ? b.find((s) => s && typeof s === "object" && (s as Record<string, unknown>).name === name)
+            : undefined;
+          const match = byName ?? b[i];
+          if (match && typeof match === "object") fillMissing(item as Record<string, unknown>, match as Record<string, unknown>);
         });
       }
     }
