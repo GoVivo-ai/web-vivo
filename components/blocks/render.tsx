@@ -497,19 +497,13 @@ function OriginNavy({ p }: { p: P }) {
 }
 
 /* ── FOUNDERS ── */
-// People who must never be shown, even if they are still in the stored content.
-const HIDDEN_FOUNDERS = /daniel\s+hern[aá]ndez/i;
-
 function Founders({ p }: { p: P }) {
-  const people = (p.people || []).filter(
-    (m: P) => !HIDDEN_FOUNDERS.test(String(m?.name ?? "")) && !/daniel-hernandez/i.test(String(m?.image ?? "")),
-  );
   return (
     <section className="section">
       <div className="container">
         <Reveal><SectionHead eyebrow={p.eyebrow} title={p.title} /></Reveal>
-        <div className={people.length === 3 ? "grid-3" : "grid-4"}>
-          {people.map((m: P, i: number) => (
+        <div className="grid-4">
+          {(p.people || []).map((m: P, i: number) => (
             <Reveal className="founder" key={i}>
               <PhotoSlot src={m.image} variant="portrait" tag="Founder portrait" label={m.phLabel || "Editorial, chest-up, eye-level."} spec={m.phSpec || "1200×1500 · 4:5 · <180 KB"} />
               <Rich as="h4" html={m.name} />

@@ -42,7 +42,7 @@ const HOME_INDUSTRY_IMAGES = { "/industries/home-services": "/images/home/indust
 /** Industries pages: "What we do" split photo (folder "Industries"; logistics from "contenidos"). Heroes stay navy per Laura. */
 const INDUSTRY_SPLIT_IMAGES = { "/industries/home-services": "/images/industries/home-services-dispatch-team.jpg", "/industries/transportation": "/images/industries/transportation-driver.jpg", "/industries/logistics": "/images/industries/logistics-tracking.jpg" };
 /** About: founder portraits by name + team / culture photos (folder "About"). */
-const ABOUT_FOUNDERS = { "Juan Pablo Rivas": "/images/about/juan-pablo-rivas.jpg", "Felipe Jiménez": "/images/about/felipe-jimenez.jpg", "Víctor Sandoval": "/images/about/victor-sandoval.jpg" };
+const ABOUT_FOUNDERS = { "Daniel Hernández": "/images/about/daniel-hernandez.jpg", "Juan Pablo Rivas": "/images/about/juan-pablo-rivas.jpg", "Felipe Jiménez": "/images/about/felipe-jimenez.jpg", "Víctor Sandoval": "/images/about/victor-sandoval.jpg" };
 const ABOUT_TEAM_IMAGE = "/images/about/team.jpg";
 const ABOUT_CULTURE_IMAGE = "/images/about/culture.jpg";
 const COMPANY_LINKEDIN = "https://www.linkedin.com/company/govivoai/"; // e.g. https://www.linkedin.com/company/…
